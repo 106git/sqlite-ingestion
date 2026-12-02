@@ -1,0 +1,6 @@
+.runtime/
+.venv/
+node_modules/
+__pycache__/
+*.pyc
+*.zip

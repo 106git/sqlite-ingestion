@@ -1,0 +1,41 @@
+{
+  "classification": "Sanitised aggregate evidence; original source data and paths are not distributed",
+  "discovery": {
+    "date": "2026-10-27T19:21:50.251963+00:00",
+    "before_seconds": 1.5665215000044554,
+    "warm_seconds": 0.4393726999987848,
+    "cold_seconds": 1.7236105000192765,
+    "before_reads": 1273,
+    "warm_reads": 4,
+    "positive_parity": true,
+    "source_sha256": "6435ab982017f7dd0d3c37cc62a5277ed8abb8133f7c25e71ac1c12d6137c045",
+    "scope": "Copied-input offline benchmark. Not natural-session performance. Cold path was slower."
+  },
+  "provenance_index": {
+    "date": "2026-10-07T21:07:05.050198+00:00",
+    "rows": 62909,
+    "direct": 62903,
+    "derived": 6,
+    "ambiguous_time_overlapping": 43524,
+    "size_mib": 68.703125,
+    "index_mib": 26.765625,
+    "source_sha256": "88eef8fbd170dbc8bb72c03e21463f5d81e17f23d9351c72105fa1eaeef7b528",
+    "scope": "One frozen archived snapshot. This demo does not contain the original dataset."
+  },
+  "mcp": {
+    "date": "2026-10-20T07:50:36.955358+00:00",
+    "tools": 8,
+    "host_calls": 14,
+    "fresh_candidates": 0,
+    "source_sha256": "c8c79815da169370e4c7d1791bd09f3dc77b784c6ca6d2c3b83e535e503e4c0a",
+    "scope": "Historical read-only host integration. No fresh qualification improvement proved."
+  },
+  "ingestion": {
+    "date": "2026-09-27",
+    "repaired_messages": 17839,
+    "included_remote_ids_matched": 17937,
+    "remaining_included_ids": 0,
+    "source_sha256": "ed4495f0284153917fb9732abc8d72b4940425cd4a63d7cd61f1acb4cdac6160",
+    "scope": "Dated included-folder verification. Not current whole-mailbox coverage or semantic extraction certification."
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "scope": "Selected privately owned implementation patterns, curated for an offline synthetic demonstration",
+  "source_files": [
+    {
+      "file": "src/storage.py",
+      "origin": "Outlook integration / src/storage.py",
+      "sha256": "38929f25678ce02b18f17894f57fb3b8fa23e9585c77b0b18a412bc7235d43b4",
+      "reuse": "Exact selected source module; no credentials, config or data copied"
+    },
+    {
+      "file": "src/normalizer.py",
+      "origin": "Outlook integration / src/normalizer.py",
+      "sha256": "1d4d55a18f699ab31187ce11c5add2998803c1fdd393bed55e24a1b0e9bab249",
+      "reuse": "Exact selected source module; no credentials, config or data copied"
+    },
+    {
+      "file": "src/errors.py",
+      "origin": "Outlook integration / src/errors.py",
+      "sha256": "ebd260e07ad5c18617ec95532b8cbe62b527bf272d6ea16279c0ad606e7a502a",
+      "reuse": "Exact selected source module; no credentials, config or data copied"
+    },
+    {
+      "file": "src/logging_config.py",
+      "origin": "Outlook integration / src/logging_config.py",
+      "sha256": "537247d388edd37bf46857bbb9c4b150d902576b8cecce66b094f92497a30ea1",
+      "reuse": "Exact selected source module; no credentials, config or data copied"
+    },
+    {
+      "file": "relay/schema.sql",
+      "origin": "Outlook integration / src/research/store.py::SCHEMA",
+      "sha256": "d408b4e1aceee32c2eacca151a0a1c84050b42c06f026d9fbe285a9ca32da70f",
+      "reuse": "Exact schema string extracted through AST; demo projection does not run semantic extraction"
+    }
+  ],
+  "rights": "Owner confirmed publication permission for these reused modules and schema. See RIGHTS.md for dependency notices.",
+  "data": "Authored synthetic bulletins only"
+}

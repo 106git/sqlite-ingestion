@@ -1,0 +1,78 @@
+{
+  "at": "2026-10-28T10:27:24.571Z",
+  "status": "PASS",
+  "checks": [
+    {
+      "name": "Overview renders and source facts are scoped",
+      "status": "PASS"
+    },
+    {
+      "name": "Clean ingestion and automatic integrity verification",
+      "status": "PASS"
+    },
+    {
+      "name": "FTS query and real query plan",
+      "status": "PASS"
+    },
+    {
+      "name": "Clickable synthetic source lineage",
+      "status": "PASS"
+    },
+    {
+      "name": "Named source grouping and revision queries",
+      "status": "PASS"
+    },
+    {
+      "name": "Duplicate replay preserves source semantic digest",
+      "status": "PASS"
+    },
+    {
+      "name": "Delta creates five new identities and five content revisions",
+      "status": "PASS"
+    },
+    {
+      "name": "Before-commit child interruption and transactional recovery",
+      "status": "PASS"
+    },
+    {
+      "name": "After-commit interruption exposes outbox lag, then recovers",
+      "status": "PASS"
+    },
+    {
+      "name": "Architecture and independent worker proof",
+      "status": "PASS"
+    },
+    {
+      "name": "Case studies expose actual included code",
+      "status": "PASS"
+    },
+    {
+      "name": "Evidence register and downloadable real JSON",
+      "status": "PASS"
+    },
+    {
+      "name": "Responsive mobile navigation and contained layout",
+      "status": "PASS"
+    },
+    {
+      "name": "No external requests or JavaScript runtime errors",
+      "status": "PASS"
+    }
+  ],
+  "summary": "Desktop and mobile controls, SQL/FTS, lineage, both crash boundaries, headless execution and evidence download passed.",
+  "browser": "153.0.8010.12",
+  "viewport_desktop": "1440 × 1050",
+  "viewport_mobile": "390 × 844",
+  "app_js_sha256": "148ffba544b4b281db2ebe354b0f27d63ecb74f0e2a273dcb01208fd44434285",
+  "external_requests": 0,
+  "page_errors": 0,
+  "screenshots": [
+    "01-overview-desktop.png",
+    "02-operations-desktop.png",
+    "03-interrupted-boundary.png",
+    "04-architecture.png",
+    "05-case-studies.png",
+    "06-overview-mobile.png",
+    "07-operations-mobile.png"
+  ]
+}
