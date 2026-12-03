@@ -4,7 +4,7 @@ import json
 import sqlite3
 from contextlib import contextmanager
 from pathlib import Path
-from relay.dataset import TOPICS, SOURCES
+from relay.dataset import ACCOUNT, TOPICS, SOURCES
 
 SCHEMA = Path(__file__).with_name("schema.sql")
 NAMED = {
@@ -29,24 +29,41 @@ def readonly(path):
 
 
 def project(ledger_path, destination):
-    """Only deterministic projection; no financial-language extraction is claimed."""
-    with readonly(ledger_path) as source:
-        records = [
-            dict(r)
-            for r in source.execute(
-                "SELECT graph_message_id,content_hash,record FROM messages ORDER BY graph_message_id"
-            )
-        ]
-    db = sqlite3.connect(destination, timeout=5)
+    """Reconcile the projection against one committed ledger snapshot."""
+    db = sqlite3.connect(destination, timeout=5, uri=True)
     try:
+        db.row_factory = sqlite3.Row
         db.execute("PRAGMA foreign_keys=ON")
         db.execute("PRAGMA journal_mode=WAL")
         db.executescript(SCHEMA.read_text(encoding="utf-8"))
+        db.execute("ATTACH DATABASE ? AS ledger", (Path(ledger_path).resolve().as_uri() + "?mode=ro",))
         with db:
             db.execute("BEGIN IMMEDIATE")
-            db.execute("DELETE FROM insight_fts")
-            db.execute("DELETE FROM research_messages")
-            _populate(db, records)
+            compatible = db.execute(
+                "SELECT value FROM research_metadata WHERE key='projection_layout'"
+            ).fetchone()
+            if compatible is None or compatible[0] != "rowid-v1":
+                db.execute("DELETE FROM insight_fts")
+                db.execute("DELETE FROM research_messages")
+                db.execute("INSERT OR REPLACE INTO research_metadata VALUES ('projection_layout', 'rowid-v1')")
+            stale = db.execute("""
+                SELECT current.message_key, insight.rowid AS fts_rowid
+                FROM research_messages AS current
+                LEFT JOIN research_insights AS insight ON insight.message_key=current.message_key
+                LEFT JOIN ledger.messages AS source ON source.source_account=? AND source.graph_message_id=current.message_key
+                WHERE source.graph_message_id IS NULL OR source.content_hash IS NOT current.content_hash
+            """, (ACCOUNT,)).fetchall()
+            db.executemany("DELETE FROM insight_fts WHERE rowid=?", ((r["fts_rowid"],) for r in stale))
+            db.executemany("DELETE FROM research_messages WHERE message_key=?", ((r["message_key"],) for r in stale))
+            changed = db.execute("""
+                SELECT graph_message_id, source.content_hash, record
+                FROM ledger.messages AS source
+                WHERE source.source_account=? AND NOT EXISTS (
+                    SELECT 1 FROM research_messages WHERE message_key=source.graph_message_id
+                )
+                ORDER BY graph_message_id
+            """, (ACCOUNT,)).fetchall()
+            _populate(db, changed)
     finally:
         db.close()
 
@@ -73,7 +90,7 @@ def _populate(db, records):
                 json.dumps(provenance),
             ),
         )
-        db.execute(
+        insight = db.execute(
             """INSERT INTO research_insights(insight_id,message_key,source_id,source_name,email_date,
             content_hash,source_provenance,insight_type,topic,topics,insight_summary,evidence_text,source_field,span_start,span_end)
             VALUES(?,?,?,?,?,?,?,'ENGINEERING_NOTE',?,?,?,?, 'body_text',0,?)""",
@@ -93,8 +110,8 @@ def _populate(db, records):
             ),
         )
         db.execute(
-            "INSERT INTO insight_fts(insight_id,insight_summary,evidence_text,terms) VALUES(?,?,?,?)",
-            (ident, item["subject"], item["body_text"], topic),
+            "INSERT INTO insight_fts(rowid,insight_id,insight_summary,evidence_text,terms) VALUES(?,?,?,?,?)",
+            (insight.lastrowid, ident, item["subject"], item["body_text"], topic),
         )
 
 

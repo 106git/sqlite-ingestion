@@ -45,3 +45,7 @@ python -B -m unittest discover -s tests -v
 Tests use temporary workspaces and real child-process exits, covering rollback, restart, duplicate replay, export reconciliation, concurrent readers and HTTP controls. `python -B verify.py` runs the same suite and replaces `evidence/acceptance.json` with a source-bound receipt. Use unittest when you want to preserve the retained receipt.
 
 The retained October assessment and unrelated historical benchmarks are described in [evidence methodology](docs/EVIDENCE.md). They are dated records, not current throughput claims. Four source modules are reused from the owner's Outlook integration; [provenance](evidence/source-provenance.json) records their hashes. The owner confirmed publication permission for the reused modules and SQLite schema. See [source rights and dependency notices](RIGHTS.md).
+
+## Incremental search projection
+
+The search database reconciles an attached read-only ledger snapshot under a serialized destination write transaction. It writes new or changed records and removes deleted records by stable FTS row ID. Existing projection databases rebuild once to adopt the row ID layout. The comparison still scans keys and hashes and initial creation projects all records. The ledger remains the source of truth and can rebuild a discarded projection.
